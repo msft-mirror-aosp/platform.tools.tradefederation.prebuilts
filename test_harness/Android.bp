@@ -43,11 +43,13 @@ java_import_host {
     installable: true,
 }
 
+// Kept installable with private visibility so atest --minimal-build
+// (tradefed-contrib-host in _DEFAULT_HARNESS_TARGETS, b/433826216) works on
+// branches without tools/tradefederation/contrib while blocking Android.bp
+// module dependencies.
 java_import_host {
     name: "tradefed-contrib",
-    visibility: [
-        "//test/catbox/tools/catbox-tradefed",
-    ],
+    visibility: ["//visibility:private"],
     jars: [":tradefed-contrib-prebuilt"],
     installable: true,
 }
