@@ -24,8 +24,6 @@ if [[ -n "${ATEST_HOST_JARS}" ]]; then
     echo "Replaced TF_PATH from ${TF_PATH} to ${ATEST_HOST_JARS}"
     TF_PATH=${ATEST_HOST_JARS}
 else
-    # TODO b/63295046 (sbasi) - Remove this when LOCAL_JAVA_LIBRARIES includes
-    # installation.
     # Include any host-side dependency jars.
     if [[ ! -z "$ANDROID_HOST_OUT" ]]; then
         # TF will load the first test-suite-info.properties in those jar files it loaded.
